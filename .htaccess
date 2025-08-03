@@ -1,0 +1,27 @@
+# 启用URL重写引擎
+RewriteEngine On
+
+# 设置基础路径
+RewriteBase /
+
+# 将XSS JS文件请求重定向到生成脚本
+RewriteRule ^js/xss/([a-f0-9]+)\.js$ public/js/xss/generate.php?token=$1 [L,QSA]
+
+# 保护敏感文件
+<FilesMatch "(\.htaccess|\.htpasswd|\.git|\.env|config\.php)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# 禁止目录列表
+Options -Indexes
+
+# 设置默认字符集
+AddDefaultCharset UTF-8
+
+# 启用PHP短标签
+php_flag short_open_tag on
+
+# 设置最大上传文件大小
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
